@@ -65,10 +65,11 @@
   function createDefaultState() {
     return {
       version: 1,
+      uiVersion: 2,
       updatedAt: "",
       theme: defaultTheme(),
       soundEnabled: true,
-      activeTab: "focus",
+      activeTab: "start",
       attentionCheckIn: {
         enabled: false,
         intervalMin: 25,
@@ -112,9 +113,15 @@
     base.theme = raw.theme === "dark" ? "dark" : raw.theme === "light" ? "light" : base.theme;
     base.updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : "";
     base.soundEnabled = typeof raw.soundEnabled === "boolean" ? raw.soundEnabled : true;
-    base.activeTab = ["focus", "stuck", "inbox", "pause", "care"].includes(raw.activeTab)
-      ? raw.activeTab
-      : "focus";
+    const isOldUi = !raw.uiVersion || Number(raw.uiVersion) < 2;
+    base.uiVersion = 2;
+    if (isOldUi) {
+      base.activeTab = "start";
+    } else {
+      base.activeTab = ["start", "focus", "stuck", "inbox", "pause", "care"].includes(raw.activeTab)
+        ? raw.activeTab
+        : "start";
+    }
 
     if (raw.attentionCheckIn && typeof raw.attentionCheckIn === "object") {
       const iv = Number(raw.attentionCheckIn.intervalMin);
@@ -375,14 +382,21 @@
     renderTimer();
     renderInboxTab();
     renderCareTab();
+    renderStartTab();
     updateImpulseUI();
-    if (["focus", "stuck", "inbox", "pause", "care"].includes(state.activeTab)) {
+    if (["start", "focus", "stuck", "inbox", "pause", "care"].includes(state.activeTab)) {
+      const visualTab = state.activeTab === "care" ? "pause" : state.activeTab;
       document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.setAttribute("aria-selected", String(btn.dataset.tab === state.activeTab));
+        btn.setAttribute("aria-selected", String(btn.dataset.tab === visualTab));
       });
       document.querySelectorAll(".tab-panel").forEach((panel) => {
-        panel.hidden = panel.id !== `tab-${state.activeTab}`;
+        panel.hidden = panel.id !== `tab-${visualTab}`;
       });
+      if (state.activeTab === "care") {
+        setPauseSubTab("care");
+      } else if (state.activeTab === "pause") {
+        setPauseSubTab("calm");
+      }
     }
   }
 
@@ -595,6 +609,7 @@
 
   // Ephemeral UI states
   let inboxFilter = "active";
+  let pauseSubTab = "calm";
   let selectedResources = new Set();
   let selectedBarriers = new Set();
   let magicAnswers = {};
@@ -775,6 +790,8 @@
     const isDark = state.theme === "dark";
     $("iconMoon").hidden = isDark;
     $("iconSun").hidden = !isDark;
+    const label = $("themeBtnLabel");
+    if (label) label.textContent = isDark ? "Светлая тема" : "Тёмная тема";
   }
 
   function applySoundUI() {
@@ -783,20 +800,60 @@
     $("btnSoundToggle").setAttribute("aria-pressed", String(state.soundEnabled));
   }
 
+  function setPauseSubTab(sub) {
+    pauseSubTab = sub === "care" ? "care" : "calm";
+    const calmBtn = $("subtabCalmBtn");
+    const careBtn = $("subtabCareBtn");
+    const calmPanel = $("pauseSubCalm");
+    const carePanel = $("pauseSubCare");
+    if (calmBtn) calmBtn.setAttribute("aria-selected", String(pauseSubTab === "calm"));
+    if (careBtn) careBtn.setAttribute("aria-selected", String(pauseSubTab === "care"));
+    if (calmPanel) calmPanel.hidden = pauseSubTab !== "calm";
+    if (carePanel) carePanel.hidden = pauseSubTab !== "care";
+    if (pauseSubTab === "care") renderCareTab();
+  }
+
+  function renderStartTab() {
+    const resumeCard = $("startResumeCard");
+    const resumeTitle = $("startResumeTitle");
+    if (resumeCard && resumeTitle) {
+      const activeTitle = state.focusDraft.title.trim();
+      const shouldShow = Boolean(activeTitle) || timer.running;
+      resumeCard.hidden = !shouldShow;
+      if (shouldShow) {
+        resumeTitle.textContent = activeTitle || state.focusDraft.microStep.trim() || "Фокус-сессия";
+      }
+    }
+
+    ensureZabotaDate();
+    const checks = state.zabota.checks || {};
+    const doneZabota = ["z", "a", "b", "o", "ta"].filter((k) => Boolean(checks[k])).length;
+    const today = todayISO();
+    const todayWins = state.wins.filter((w) => String(w.createdAt).startsWith(today)).length;
+    const summary = $("startResourceSummary");
+    if (summary) {
+      summary.textContent = `Забота о себе: ${doneZabota} из 5 сегодня · Побед сегодня: ${todayWins}`;
+    }
+  }
+
   // Tabs
   function switchTab(tab) {
-    if (!["focus", "stuck", "inbox", "pause", "care"].includes(tab)) return;
+    if (!["start", "focus", "stuck", "inbox", "pause", "care"].includes(tab)) return;
     state.activeTab = tab;
+    const visualTab = tab === "care" ? "pause" : tab;
     const tabs = document.querySelectorAll(".tab-btn");
     tabs.forEach((btn) => {
-      const active = btn.dataset.tab === tab;
+      const active = btn.dataset.tab === visualTab;
       btn.setAttribute("aria-selected", String(active));
     });
     const panels = document.querySelectorAll(".tab-panel");
     panels.forEach((panel) => {
-      panel.hidden = panel.id !== `tab-${tab}`;
+      panel.hidden = panel.id !== `tab-${visualTab}`;
     });
+    if (tab === "care") setPauseSubTab("care");
+    else if (tab === "pause") setPauseSubTab("calm");
     updateMiniTimerBar();
+    if (tab === "start") renderStartTab();
     if (tab === "care") renderCareTab();
     if (tab === "inbox") renderInboxTab();
     if (tab === "stuck") renderStuckTools();
@@ -816,12 +873,23 @@
     if (state.wins.length > 200) state.wins.length = 200;
     scheduleSave();
     if (state.activeTab === "care") renderCareTab();
+    if (state.activeTab === "start") renderStartTab();
   }
 
   // Sync Focus draft <-> task
   function getActiveTask() {
     if (!state.focusTaskId) return null;
     return state.tasks.find((t) => t.id === state.focusTaskId) || null;
+  }
+
+  function updateFocusMoreBadge() {
+    const badge = $("focusMoreBadge");
+    if (!badge) return;
+    const count = ["whereStopped", "reward", "innerSpeech"].filter(
+      (k) => String(state.focusDraft[k] || "").trim().length > 0
+    ).length;
+    badge.hidden = count === 0;
+    badge.textContent = count > 0 ? `· ${count}` : "";
   }
 
   function syncFocusInputsFromState() {
@@ -831,6 +899,7 @@
     $("focusReward").value = state.focusDraft.reward || "";
     $("focusInnerSpeech").value = state.focusDraft.innerSpeech || "";
     $("focusEstimateMin").value = state.focusDraft.estimateMin || "";
+    updateFocusMoreBadge();
   }
 
   function pullFocusDraftToActiveTask() {
@@ -1097,7 +1166,9 @@
     const { enabled, intervalMin } = state.attentionCheckIn;
     $("btnAttentionToggle").setAttribute("aria-pressed", String(enabled));
     $("attentionIntervalSelect").value = String(intervalMin);
-    $("attentionBtnLabel").textContent = enabled ? `Вкл · ${intervalMin}м` : "Где внимание?";
+    $("attentionBtnLabel").textContent = enabled ? `Вкл · ${intervalMin}м` : "Выкл";
+    const settingsDot = $("settingsActiveDot");
+    if (settingsDot) settingsDot.hidden = !enabled;
 
     if (enabled) {
       attentionIntervalId = setInterval(() => {
@@ -1223,6 +1294,7 @@
       state.focusDraft.microStep = "Плохой черновик: только открыть и накидать 3 строки";
       state.focusDraft.innerSpeech = "Я имею право сделать черновик неидеальным.";
       syncFocusInputsFromState();
+      $("focusMoreDetails").open = true;
       setTimerPreset(5);
       switchTab("focus");
       showToast("Режим «плохого черновика» готов в Фокусе.");
@@ -1233,6 +1305,7 @@
       if (stuckTitle) state.focusDraft.title = stuckTitle;
       syncFocusInputsFromState();
       setTimerPreset(10);
+      $("timerEstimateDetails").open = true;
       switchTab("focus");
       $("focusEstimateMin").focus();
       showToast("Укажите прогноз в минутах и запустите таймер.");
@@ -1244,6 +1317,7 @@
       state.focusDraft.reward = "Засчитаю маленькое обещание в копилку";
       state.focusDraft.microStep = "Только открыть задачу и прочитать первую строку";
       syncFocusInputsFromState();
+      $("focusMoreDetails").open = true;
       setTimerPreset(5);
       switchTab("focus");
       showToast("Маленькое обещание настроено.");
@@ -1283,12 +1357,14 @@
 
     if (actionType === "open_pause_breath") {
       switchTab("pause");
+      setPauseSubTab("calm");
       $("sectionBreath").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
     if (actionType === "open_pause_impulse") {
       switchTab("pause");
+      setPauseSubTab("calm");
       $("sectionImpulse").scrollIntoView({ behavior: "smooth", block: "center" });
       $("impulseNote").focus();
       return;
@@ -1296,13 +1372,17 @@
 
     if (actionType === "open_pause_trud") {
       switchTab("pause");
-      $("sectionTrud").scrollIntoView({ behavior: "smooth", block: "start" });
+      setPauseSubTab("calm");
+      $("trudDetails").open = true;
+      $("trudDetails").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
     if (actionType === "open_pause_thoughts") {
       switchTab("pause");
-      $("sectionThoughts").scrollIntoView({ behavior: "smooth", block: "center" });
+      setPauseSubTab("calm");
+      $("thoughtsDetails").open = true;
+      $("thoughtsDetails").scrollIntoView({ behavior: "smooth", block: "center" });
       $("thoughtInput").focus();
       return;
     }
@@ -1706,8 +1786,52 @@
   // Event Binding
   function bindEvents() {
     // Header
+    $("btnBrandHome").addEventListener("click", () => switchTab("start"));
     $("btnOpenStop").addEventListener("click", openStopDialog);
     $("btnStuckStop").addEventListener("click", openStopDialog);
+
+    const openSettingsDialog = () => {
+      const dlg = $("settingsDialog");
+      if (dlg && typeof dlg.showModal === "function") dlg.showModal();
+    };
+    $("btnOpenSettings").addEventListener("click", openSettingsDialog);
+    $("btnOpenSettingsFromCare").addEventListener("click", openSettingsDialog);
+    $("btnOpenSyncFromSettings").addEventListener("click", () => {
+      $("settingsDialog").close();
+      openSyncDialog();
+    });
+
+    // Start screen ("Сейчас")
+    $("btnStartResumeFocus").addEventListener("click", () => switchTab("focus"));
+    $("btnStartGoFocus").addEventListener("click", () => switchTab("focus"));
+    $("btnStartGoStuck").addEventListener("click", () => switchTab("stuck"));
+    $("btnStartGoPause").addEventListener("click", () => {
+      switchTab("pause");
+      setPauseSubTab("calm");
+    });
+    $("btnStartGoInbox").addEventListener("click", () => switchTab("inbox"));
+    $("btnStartGoCare").addEventListener("click", () => switchTab("care"));
+    $("startQuickDumpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = $("startQuickDumpInput");
+      const text = input.value.trim();
+      if (!text) return;
+      upsertInboxTask(text, "", "active");
+      input.value = "";
+      renderStartTab();
+      showToast("Сохранено в «Дела».");
+    });
+
+    // Pause sub-tabs
+    $("pauseSubTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pause-sub]");
+      if (!btn) return;
+      if (btn.dataset.pauseSub === "care") switchTab("care");
+      else {
+        switchTab("pause");
+        setPauseSubTab("calm");
+      }
+    });
 
     $("btnThemeToggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
@@ -1769,6 +1893,7 @@
       $(id).addEventListener("input", (e) => {
         state.focusDraft[key] = e.target.value;
         pullFocusDraftToActiveTask();
+        updateFocusMoreBadge();
         scheduleSave();
       });
     };
@@ -1780,6 +1905,7 @@
     bindFocusField("focusEstimateMin", "estimateMin");
 
     $("btnPickFromInbox").addEventListener("click", () => switchTab("inbox"));
+    $("btnFocusTransition").addEventListener("click", openTransitionDialog);
 
     $("btnFocusStepDone").addEventListener("click", () => {
       const stepText = state.focusDraft.microStep.trim() || state.focusDraft.title.trim() || "Маленький шаг";
@@ -2218,6 +2344,7 @@
     wireDialogClose("stopDialog");
     wireDialogClose("transitionDialog");
     wireDialogClose("syncDialog");
+    wireDialogClose("settingsDialog");
 
     // Cloud Sync dialog
     $("btnOpenSync").addEventListener("click", openSyncDialog);
@@ -2357,6 +2484,7 @@
     renderTimer();
     renderInboxTab();
     renderCareTab();
+    renderStartTab();
     configureAttentionCheckIn();
     bindEvents();
     switchTab(state.activeTab);
