@@ -27,9 +27,9 @@
           </span>
           <span class="brand-name">Опора</span>
         </button>
-        <button type="button" class="save-badge sync-btn" id="btnOpenSync" title="Настройка облачной синхронизации ПК ↔ Телефон">
+        <button type="button" class="save-badge sync-btn" id="btnOpenSync" aria-label="Синхронизация ПК и телефона" title="Настройка облачной синхронизации ПК ↔ Телефон">
           <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
-          <span id="saveStatus" aria-live="polite">Локально</span>
+          <span id="saveStatus" class="sync-label" aria-live="polite">Локально</span>
         </button>
       </div>
 
@@ -126,7 +126,7 @@
           <button type="button" class="btn btn-primary btn-sm" id="btnStartResumeFocus">Вернуться к делу →</button>
         </div>
 
-        <div class="card">
+        <div class="card start-main-card">
           <div>
             <h2>Что сейчас происходит?</h2>
             <p class="muted">Ткни на то, что ближе прямо сейчас — откроется только нужное.</p>
@@ -190,7 +190,7 @@
         <div class="card card-quick-dump">
           <form id="startQuickDumpForm" class="quick-dump-form">
             <label for="startQuickDumpInput" class="sr-only">Быстрая выгрузка мысли</label>
-            <input type="text" id="startQuickDumpInput" class="input" placeholder="Всплыла мысль? Скинь сюда и нажми Enter — улетит в «Дела»">
+            <input type="text" id="startQuickDumpInput" class="input" placeholder="Всплыла мысль? Скинь в «Дела»">
             <button type="submit" class="btn btn-soft">Скинуть</button>
           </form>
         </div>
@@ -308,7 +308,7 @@
         <div class="card card-quick-dump">
           <form id="quickDumpForm" class="quick-dump-form">
             <label for="quickDumpInput" class="sr-only">Быстрая выгрузка мысли</label>
-            <input type="text" id="quickDumpInput" class="input" placeholder="Всплыла мысль или дело? Выгрузите сюда и нажмите Enter — чтобы не отвлекаться">
+            <input type="text" id="quickDumpInput" class="input" placeholder="Мысль в сторону? Скинь сюда — не отвлекаясь">
             <button type="submit" class="btn btn-soft">Записать</button>
           </form>
         </div>
@@ -322,7 +322,7 @@
               <h2>Разберём, что мешает</h2>
               <p class="muted">Иди сверху вниз — не обязательно заполнять всё.</p>
             </div>
-            <button type="button" class="btn btn-stop btn-sm" id="btnStuckStop">Сначала СТОП</button>
+            <button type="button" class="btn btn-stop btn-sm hide-narrow" id="btnStuckStop">Сначала СТОП</button>
           </div>
           <div class="field">
             <label for="stuckTaskInput">Какое дело вы сейчас откладываете?</label>
@@ -390,9 +390,12 @@
             <span class="muted">Всё, что крутится в голове, можно скинуть сюда.</span>
           </div>
           <form id="inboxAddForm" class="inbox-form">
-            <input type="text" id="inboxTitleInput" class="input" placeholder="Новая задача, идея или дело..." required>
-            <input type="text" id="inboxCueInput" class="input" placeholder="Привязка к моменту (необязательно, напр. «после кофе»)">
-            <button type="submit" class="btn btn-primary">Добавить</button>
+            <div class="inbox-main-row">
+              <input type="text" id="inboxTitleInput" class="input" placeholder="Новая задача, идея или дело..." required>
+              <button type="submit" class="btn btn-primary">Добавить</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm inbox-cue-toggle" id="btnToggleInboxCue" aria-expanded="false">+ Привязка к моменту</button>
+            <input type="text" id="inboxCueInput" class="input inbox-cue-input" placeholder="Привязка к моменту (напр. «после кофе»)">
           </form>
 
           <div class="filter-row" role="group" aria-label="Фильтр задач">
@@ -572,7 +575,7 @@
           </details>
 
           <div class="card backup-card">
-            <div class="card-head">
+            <div class="card-head backup-card-head">
               <div>
                 <h3>Настройки и резервная копия</h3>
                 <p class="muted small">Напоминания внимания, звук, тема и экспорт/импорт данных — в настройках.</p>
