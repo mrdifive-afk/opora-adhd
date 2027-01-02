@@ -1201,25 +1201,33 @@
       </div>`
     ).join("");
 
-    // Barriers
+    // Barriers (collapsible accordions on mobile, open on desktop)
+    const isDesktop = window.matchMedia ? window.matchMedia("(min-width: 641px)").matches : true;
     const bgWrap = $("barrierGroups");
     bgWrap.innerHTML = G.BARRIERS.map(
       (group) => `
-      <div class="barrier-group">
-        <div>
-          <h4>${escapeHtml(group.title)}</h4>
+      <details class="barrier-group" data-group-id="${escapeHtml(group.id)}" ${isDesktop ? "open" : ""}>
+        <summary class="barrier-group-summary">
+          <span class="barrier-group-summary-main">
+            <span>${escapeHtml(group.title)}</span>
+            <span class="pill-mini barrier-group-count" hidden></span>
+          </span>
+          <span class="barrier-group-chevron" aria-hidden="true">▸</span>
+        </summary>
+        <div class="barrier-group-body">
           <p class="muted">${escapeHtml(group.subtitle)}</p>
+          <div class="chip-grid">
+            ${group.items
+              .map(
+                (item) =>
+                  `<button type="button" class="chip" data-barrier="${escapeHtml(item.id)}">${escapeHtml(item.label)}</button>`
+              )
+              .join("")}
+          </div>
         </div>
-        <div class="chip-grid">
-          ${group.items
-            .map(
-              (item) =>
-                `<button type="button" class="chip" data-barrier="${escapeHtml(item.id)}">${escapeHtml(item.label)}</button>`
-            )
-            .join("")}
-        </div>
-      </div>`
+      </details>`
     ).join("");
+    updateBarrierGroupCounts();
 
     $("autisticNoteSummary").textContent = G.AUTISTIC_NOTE.title;
     $("autisticNoteText").textContent = G.AUTISTIC_NOTE.text;
@@ -1239,6 +1247,16 @@
         <span class="muted">${escapeHtml(s.text)}</span>
       </div>`
     ).join("");
+  }
+
+  function updateBarrierGroupCounts() {
+    G.BARRIERS.forEach((group) => {
+      const el = document.querySelector(`.barrier-group[data-group-id="${group.id}"] .barrier-group-count`);
+      if (!el) return;
+      const count = group.items.filter((i) => selectedBarriers.has(i.id)).length;
+      el.hidden = count === 0;
+      el.textContent = count > 0 ? String(count) : "";
+    });
   }
 
   function renderStuckTools() {
@@ -1423,7 +1441,7 @@
                   ${steps.length ? `<span class="pill tabular">Шаги: ${doneSteps}/${steps.length}</span>` : ""}
                 </div>
               </div>
-              <div class="inline-actions">
+              <div class="inline-actions task-actions-desktop">
                 ${t.status !== "done" ? `<button type="button" class="btn btn-sm btn-primary" data-task-action="focus">В фокус</button>` : ""}
                 ${t.status !== "done" ? `<button type="button" class="btn btn-sm btn-amber" data-task-action="stuck">Застрял?</button>` : ""}
                 ${t.status === "active" ? `<button type="button" class="btn btn-sm btn-ghost" data-task-action="later">На потом</button>` : ""}
@@ -1431,8 +1449,22 @@
                 ${t.status !== "done" ? `<button type="button" class="btn btn-sm btn-soft" data-task-action="done">Готово</button>` : `<button type="button" class="btn btn-sm btn-ghost" data-task-action="activate">Вернуть</button>`}
                 <button type="button" class="btn btn-sm btn-ghost" data-task-action="delete" title="Удалить">✕</button>
               </div>
+              <div class="task-actions-mobile">
+                ${t.status !== "done" ? `<button type="button" class="btn btn-sm btn-primary" data-task-action="focus">В фокус</button>` : ""}
+                ${t.status !== "done" ? `<button type="button" class="btn btn-sm btn-soft" data-task-action="done">✓ Готово</button>` : `<button type="button" class="btn btn-sm btn-soft" data-task-action="activate">Вернуть</button>`}
+                <details class="task-more-menu">
+                  <summary class="btn btn-sm btn-ghost" aria-label="Ещё действия">⋯</summary>
+                  <div class="task-more-popover">
+                    ${t.status !== "done" ? `<button type="button" class="btn btn-sm btn-amber" data-task-action="stuck">Застрял?</button>` : ""}
+                    ${t.status !== "done" ? `<button type="button" class="btn btn-sm btn-ghost" data-substep-open="true">+ Подшаг</button>` : ""}
+                    ${t.status === "active" ? `<button type="button" class="btn btn-sm btn-ghost" data-task-action="later">На потом</button>` : ""}
+                    ${t.status === "later" ? `<button type="button" class="btn btn-sm btn-soft" data-task-action="activate">В активные</button>` : ""}
+                    <button type="button" class="btn btn-sm btn-ghost" data-task-action="delete">Удалить</button>
+                  </div>
+                </details>
+              </div>
             </div>
-            <div class="task-steps">
+            <div class="task-steps ${steps.length ? "has-steps" : ""}">
               ${steps
                 .map(
                   (s) => `
@@ -2067,12 +2099,14 @@
       if (selectedBarriers.has(id)) selectedBarriers.delete(id);
       else selectedBarriers.add(id);
       btn.classList.toggle("is-active", selectedBarriers.has(id));
+      updateBarrierGroupCounts();
       renderStuckTools();
     });
 
     $("btnClearBarriers").addEventListener("click", () => {
       selectedBarriers.clear();
       document.querySelectorAll("#barrierGroups .chip").forEach((c) => c.classList.remove("is-active"));
+      updateBarrierGroupCounts();
       renderStuckTools();
     });
 
@@ -2083,6 +2117,13 @@
     });
 
     // Inbox
+    $("btnToggleInboxCue").addEventListener("click", () => {
+      const inp = $("inboxCueInput");
+      const open = inp.classList.toggle("is-open");
+      $("btnToggleInboxCue").setAttribute("aria-expanded", String(open));
+      if (open) inp.focus();
+    });
+
     $("inboxAddForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const title = $("inboxTitleInput").value.trim();
@@ -2091,6 +2132,8 @@
       upsertInboxTask(title, cue, inboxFilter === "later" ? "later" : "active");
       $("inboxTitleInput").value = "";
       $("inboxCueInput").value = "";
+      $("inboxCueInput").classList.remove("is-open");
+      $("btnToggleInboxCue").setAttribute("aria-expanded", "false");
       renderInboxTab();
       showToast("Добавлено в выгрузку.");
     });
@@ -2111,6 +2154,19 @@
       const taskId = itemEl.dataset.taskId;
       const task = state.tasks.find((t) => t.id === taskId);
       if (!task) return;
+
+      const openSubBtn = e.target.closest("[data-substep-open]");
+      if (openSubBtn) {
+        const menu = itemEl.querySelector(".task-more-menu");
+        if (menu) menu.open = false;
+        const stepsWrap = itemEl.querySelector(".task-steps");
+        if (stepsWrap) {
+          stepsWrap.classList.add("is-substep-open");
+          const inp = stepsWrap.querySelector(".substep-add-form input");
+          if (inp) inp.focus();
+        }
+        return;
+      }
 
       const actionBtn = e.target.closest("[data-task-action]");
       if (actionBtn) {
