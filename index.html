@@ -18,19 +18,19 @@
   <div class="app-shell">
     <header class="app-header">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="8"></circle>
-            <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle>
-          </svg>
-        </div>
-        <div class="brand-text">
+        <button type="button" class="brand-home-btn" id="btnBrandHome" title="На главный экран «Сейчас»">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
           <span class="brand-name">Опора</span>
-          <button type="button" class="save-badge sync-btn" id="btnOpenSync" title="Настройка облачной синхронизации ПК ↔ Телефон">
-            <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
-            <span id="saveStatus" aria-live="polite">Локально</span>
-          </button>
-        </div>
+        </button>
+        <button type="button" class="save-badge sync-btn" id="btnOpenSync" title="Настройка облачной синхронизации ПК ↔ Телефон">
+          <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+          <span id="saveStatus" aria-live="polite">Локально</span>
+        </button>
       </div>
 
       <div class="header-actions">
@@ -42,41 +42,12 @@
           <span>СТОП</span>
         </button>
 
-        <div class="attention-group">
-          <button type="button" class="btn btn-ghost" id="btnAttentionToggle" aria-pressed="false" title="Мягкие напоминания «Где моё внимание?»">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
-              <circle cx="12" cy="12" r="2.6"></circle>
-            </svg>
-            <span class="hide-narrow" id="attentionBtnLabel">Где внимание?</span>
-          </button>
-          <select id="attentionIntervalSelect" class="interval-select" aria-label="Интервал чек-ина внимания">
-            <option value="15">15 мин</option>
-            <option value="25" selected>25 мин</option>
-            <option value="45">45 мин</option>
-          </select>
-        </div>
-
-        <button type="button" class="btn btn-icon" id="btnSoundToggle" aria-pressed="true" title="Звук таймера">
-          <svg id="iconSoundOn" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
-            <path d="M15.5 8.5a5 5 0 010 7"></path>
-            <path d="M18.5 5.5a9 9 0 010 13"></path>
+        <button type="button" class="btn btn-icon settings-btn" id="btnOpenSettings" aria-label="Настройки" title="Настройки, напоминания, тема и копия">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"></path>
           </svg>
-          <svg id="iconSoundOff" hidden viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
-            <path d="M22 9l-6 6M16 9l6 6"></path>
-          </svg>
-        </button>
-
-        <button type="button" class="btn btn-icon" id="btnThemeToggle" title="Переключить тему">
-          <svg id="iconMoon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path>
-          </svg>
-          <svg id="iconSun" hidden viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.5"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-          </svg>
+          <span class="settings-dot" id="settingsActiveDot" hidden aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -106,7 +77,14 @@
     </div>
 
     <nav class="tab-bar" role="tablist" aria-label="Разделы помощника">
-      <button type="button" class="tab-btn" role="tab" id="tabBtnFocus" data-tab="focus" aria-controls="tab-focus" aria-selected="true">
+      <button type="button" class="tab-btn" role="tab" id="tabBtnStart" data-tab="start" aria-controls="tab-start" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span>Сейчас</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnFocus" data-tab="focus" aria-controls="tab-focus" aria-selected="false">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <circle cx="12" cy="12" r="8"></circle>
           <path d="M12 8v4l2.5 2"></path>
@@ -126,33 +104,123 @@
           <path d="M4 6h16v12H4z"></path>
           <path d="M4 13h4l2 2h4l2-2h4"></path>
         </svg>
-        <span>Выгрузка</span>
+        <span>Дела</span>
         <span class="tab-count" id="inboxCountBadge" hidden>0</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tabBtnPause" data-tab="pause" aria-controls="tab-pause" aria-selected="false">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20c4.4 0 8-3.6 8-8 0-3.5-2.2-6.5-5.5-7.6"></path>
-          <path d="M4 12a8 8 0 0110-7.7"></path>
-          <path d="M12 16a4 4 0 100-8 4 4 0 000 8z"></path>
-        </svg>
-        <span>Пауза</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tabBtnCare" data-tab="care" aria-controls="tab-care" aria-selected="false">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 20s-7-4.5-7-10a4.2 4.2 0 017-3.1A4.2 4.2 0 0119 10c0 5.5-7 10-7 10z"></path>
         </svg>
-        <span>ЗАБОТА</span>
+        <span>Пауза</span>
       </button>
     </nav>
 
     <main class="main-content">
-      <!-- TAB 1: FOCUS -->
-      <section class="tab-panel" id="tab-focus" role="tabpanel" aria-labelledby="tabBtnFocus">
+      <!-- TAB 1: START / NOW -->
+      <section class="tab-panel" id="tab-start" role="tabpanel" aria-labelledby="tabBtnStart">
+        <div class="card start-resume-card" id="startResumeCard" hidden>
+          <div class="start-resume-text">
+            <span class="muted small">Сейчас в фокусе:</span>
+            <strong id="startResumeTitle">Фокус-сессия</strong>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnStartResumeFocus">Вернуться к делу →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h2>Что сейчас происходит?</h2>
+            <p class="muted">Ткни на то, что ближе прямо сейчас — откроется только нужное.</p>
+          </div>
+
+          <div class="start-grid">
+            <button type="button" class="start-card" id="btnStartGoFocus">
+              <span class="start-icon start-icon-focus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="8"></circle>
+                  <path d="M12 8v4l2.5 2"></path>
+                </svg>
+              </span>
+              <span class="start-card-body">
+                <strong>Хочу поделать одно дело</strong>
+                <span>Выбрать 1 маленький шаг и включить таймер</span>
+              </span>
+            </button>
+
+            <button type="button" class="start-card" id="btnStartGoStuck">
+              <span class="start-icon start-icon-stuck" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M9.5 9.5a2.6 2.6 0 015 .8c0 1.8-2.5 2.2-2.5 4"></path>
+                  <circle cx="12" cy="17.2" r=".6" fill="currentColor"></circle>
+                </svg>
+              </span>
+              <span class="start-card-body">
+                <strong>Застрял(а) — не могу начать</strong>
+                <span>Понять, что мешает, и найти мягкий способ сдвинуться</span>
+              </span>
+            </button>
+
+            <button type="button" class="start-card" id="btnStartGoPause">
+              <span class="start-icon start-icon-pause" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20s-7-4.5-7-10a4.2 4.2 0 017-3.1A4.2 4.2 0 0119 10c0 5.5-7 10-7 10z"></path>
+                </svg>
+              </span>
+              <span class="start-card-body">
+                <strong>Накрыло, суета или усталость</strong>
+                <span>Подышать, переждать импульс или разгрузить тело</span>
+              </span>
+            </button>
+
+            <button type="button" class="start-card" id="btnStartGoInbox">
+              <span class="start-icon start-icon-inbox" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16v12H4z"></path>
+                  <path d="M4 13h4l2 2h4l2-2h4"></path>
+                </svg>
+              </span>
+              <span class="start-card-body">
+                <strong>В голове куча мыслей и дел</strong>
+                <span>Быстро скинуть всё в список, чтобы освободить голову</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card card-quick-dump">
+          <form id="startQuickDumpForm" class="quick-dump-form">
+            <label for="startQuickDumpInput" class="sr-only">Быстрая выгрузка мысли</label>
+            <input type="text" id="startQuickDumpInput" class="input" placeholder="Всплыла мысль? Скинь сюда и нажми Enter — улетит в «Дела»">
+            <button type="submit" class="btn btn-soft">Скинуть</button>
+          </form>
+        </div>
+
+        <div class="card start-resource-card">
+          <span class="muted small" id="startResourceSummary">Забота о себе: 0 из 5 сегодня · Побед сегодня: 0</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnStartGoCare">Забота и победы →</button>
+        </div>
+
+        <details class="card details-card" id="startHelpDetails">
+          <summary><strong>Шпаргалка за 10 секунд: что в какой вкладке</strong></summary>
+          <ul class="help-list">
+            <li><strong>Сейчас</strong> — эта стартовая страница, когда не знаешь, с чего начать.</li>
+            <li><strong>Фокус</strong> — одно дело, крошечный шаг и таймер.</li>
+            <li><strong>Застрял?</strong> — если дело откладывается: поможет найти причину и инструмент.</li>
+            <li><strong>Дела</strong> — выгрузка мыслей из головы, список задач и помощник решений.</li>
+            <li><strong>Пауза</strong> — дыхание, пауза перед импульсом, тело, забота о себе и копилка побед.</li>
+            <li><strong>СТОП</strong> (вверху справа) — быстрый перехват автопилота в любой момент.</li>
+            <li><strong>⚙ Настройки</strong> (рядом со СТОП) — напоминания «Где внимание?», звук, тема и резервная копия.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- TAB 2: FOCUS -->
+      <section class="tab-panel" id="tab-focus" role="tabpanel" aria-labelledby="tabBtnFocus" hidden>
         <div class="focus-grid">
           <div class="card card-active-task">
             <div class="card-head">
-              <h2>Одна задача сейчас</h2>
-              <button type="button" class="btn btn-sm btn-ghost" id="btnPickFromInbox">Выбрать из выгрузки</button>
+              <h2>Одно дело сейчас</h2>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnPickFromInbox">Из списка</button>
             </div>
 
             <div class="field">
@@ -165,28 +233,37 @@
               <input type="text" id="focusMicroStep" class="input" placeholder="Настолько простой, чтобы не пугал: «открыть письмо и написать 1 строку»">
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="focusWhereStopped">Записка: на чём я остановился(лась)</label>
-                <input type="text" id="focusWhereStopped" class="input" placeholder="Чтобы вернуться без потери нити">
-              </div>
-              <div class="field">
-                <label for="focusReward">Награда / маленькое обещание</label>
-                <input type="text" id="focusReward" class="input" placeholder="Например: чай после 10 минут">
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="focusInnerSpeech">Внутренняя речь (направление себе)</label>
-              <input type="text" id="focusInnerSpeech" class="input input-soft" placeholder="Сейчас я делаю только…">
-            </div>
-
             <div class="task-actions">
               <button type="button" class="btn btn-primary" id="btnFocusStepDone">Шаг сделан!</button>
-              <button type="button" class="btn btn-soft" id="btnFocusTaskDone">Задача готова!</button>
-              <button type="button" class="btn btn-amber" id="btnFocusStuck">Застрял(а) с этим</button>
-              <button type="button" class="btn btn-ghost" id="btnFocusSaveInbox" title="Сохранить текущую задачу в выгрузку">В список</button>
+              <button type="button" class="btn btn-soft" id="btnFocusTaskDone">Дело готово!</button>
+              <button type="button" class="btn btn-amber" id="btnFocusStuck">Застрял(а)</button>
             </div>
+
+            <details class="details-box" id="focusMoreDetails">
+              <summary>Ещё опоры (по желанию) <span class="pill-mini" id="focusMoreBadge" hidden></span></summary>
+              <div class="focus-more-body">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="focusWhereStopped">Записка: на чём я остановился(лась)</label>
+                    <input type="text" id="focusWhereStopped" class="input" placeholder="Чтобы вернуться без потери нити">
+                  </div>
+                  <div class="field">
+                    <label for="focusReward">Награда / маленькое обещание</label>
+                    <input type="text" id="focusReward" class="input" placeholder="Например: чай после 10 минут">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="focusInnerSpeech">Внутренняя речь (направление себе)</label>
+                  <input type="text" id="focusInnerSpeech" class="input input-soft" placeholder="Сейчас я делаю только…">
+                </div>
+
+                <div class="inline-actions">
+                  <button type="button" class="btn btn-sm btn-ghost" id="btnFocusSaveInbox" title="Сохранить текущую задачу в список дел">Сохранить в дела</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="btnFocusTransition">Переходный ритуал</button>
+                </div>
+              </div>
+            </details>
           </div>
 
           <div class="card card-timer">
@@ -210,16 +287,19 @@
               </div>
             </div>
 
-            <div class="field estimate-row">
-              <label for="focusEstimateMin">По ощущениям займёт (мин)</label>
-              <input type="number" id="focusEstimateMin" class="input input-sm tabular" min="1" max="600" placeholder="напр. 25">
-            </div>
-
             <div class="timer-controls">
               <button type="button" class="btn btn-primary btn-wide" id="btnTimerToggle">Старт</button>
               <button type="button" class="btn btn-ghost" id="btnTimerReset">Сброс</button>
               <button type="button" class="btn btn-soft" id="btnTimerFinish">Завершить</button>
             </div>
+
+            <details class="details-box timer-estimate-details" id="timerEstimateDetails">
+              <summary>Прогноз времени (для калибровки)</summary>
+              <div class="field estimate-row">
+                <label for="focusEstimateMin">По ощущениям займёт (мин)</label>
+                <input type="number" id="focusEstimateMin" class="input input-sm tabular" min="1" max="600" placeholder="напр. 25">
+              </div>
+            </details>
 
             <div class="time-compare-box" id="timeCompareBox" hidden aria-live="polite"></div>
           </div>
@@ -234,13 +314,13 @@
         </div>
       </section>
 
-      <!-- TAB 2: STUCK WIZARD -->
+      <!-- TAB 3: STUCK WIZARD -->
       <section class="tab-panel" id="tab-stuck" role="tabpanel" aria-labelledby="tabBtnStuck" hidden>
         <div class="card intro-card">
           <div class="intro-top">
             <div>
-              <h2>Что мешает действию прямо сейчас?</h2>
-              <p class="muted">Прокрастинация — это описание, а не объяснение. Найдём причину и подберём инструмент под неё.</p>
+              <h2>Разберём, что мешает</h2>
+              <p class="muted">Иди сверху вниз — не обязательно заполнять всё.</p>
             </div>
             <button type="button" class="btn btn-stop btn-sm" id="btnStuckStop">Сначала СТОП</button>
           </div>
@@ -253,7 +333,7 @@
         <div class="card">
           <div class="step-head">
             <span class="step-pill">Шаг 1</span>
-            <h3>Мне сейчас хватает ресурса?</h3>
+            <h3>Есть ли сейчас силы?</h3>
           </div>
           <p class="muted">Отметьте, если что-то из этого про сегодня. Если да — это ложная прокрастинация.</p>
           <div class="chip-grid" id="resourceChips"></div>
@@ -267,19 +347,16 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="step-head">
-            <span class="step-pill">Шаг 2</span>
-            <h3>Три волшебных вопроса</h3>
-          </div>
+        <details class="card details-card" id="stuckStep2Details">
+          <summary><span class="step-pill">Шаг 2</span> <strong>Точно ли это нужно делать сейчас?</strong> <span class="muted small">(3 вопроса)</span></summary>
           <div class="magic-grid" id="magicQuestions"></div>
           <div class="callout callout-info" id="magicResultBox" hidden></div>
-        </div>
+        </details>
 
         <div class="card">
           <div class="step-head">
             <span class="step-pill">Шаг 3</span>
-            <h3>Где сейчас барьер?</h3>
+            <h3>Что именно стопорит?</h3>
           </div>
           <p class="muted">Можно отметить несколько — выберите всё, что откликается, а мы покажем подходящие навыки.</p>
           <div class="barrier-groups" id="barrierGroups"></div>
@@ -293,7 +370,7 @@
         <div class="card">
           <div class="step-head">
             <span class="step-pill">Шаг 4</span>
-            <h3>Чемоданчик навыков под ваш барьер</h3>
+            <h3>Что поможет прямо сейчас</h3>
             <button type="button" class="btn btn-sm btn-ghost push-right" id="btnClearBarriers">Сбросить выбор</button>
           </div>
           <div id="recommendedTools" class="tools-grid"></div>
@@ -305,23 +382,23 @@
         </details>
       </section>
 
-      <!-- TAB 3: INBOX & PLANNING -->
+      <!-- TAB 4: INBOX & PLANNING -->
       <section class="tab-panel" id="tab-inbox" role="tabpanel" aria-labelledby="tabBtnInbox" hidden>
         <div class="card">
           <div class="card-head">
-            <h2>Выгрузка из рабочей памяти</h2>
-            <span class="muted">Всё наружу, чтобы ничего не держать в голове</span>
+            <h2>Дела и выгрузка из головы</h2>
+            <span class="muted">Всё, что крутится в голове, можно скинуть сюда.</span>
           </div>
           <form id="inboxAddForm" class="inbox-form">
             <input type="text" id="inboxTitleInput" class="input" placeholder="Новая задача, идея или дело..." required>
-            <input type="text" id="inboxCueInput" class="input" placeholder="Напоминание-связка (напр. «выйти — взять ключи»)">
+            <input type="text" id="inboxCueInput" class="input" placeholder="Привязка к моменту (необязательно, напр. «после кофе»)">
             <button type="submit" class="btn btn-primary">Добавить</button>
           </form>
 
           <div class="filter-row" role="group" aria-label="Фильтр задач">
             <button type="button" class="chip is-active" data-filter="active">Активные</button>
             <button type="button" class="chip" data-filter="later">На потом</button>
-            <button type="button" class="chip" data-filter="done">Выполненные</button>
+            <button type="button" class="chip" data-filter="done">Готовые</button>
           </div>
 
           <div id="inboxTaskList" class="task-list"></div>
@@ -369,145 +446,237 @@
         </details>
       </section>
 
-      <!-- TAB 4: PAUSE & REGULATION -->
+      <!-- TAB 5: PAUSE & CARE -->
       <section class="tab-panel" id="tab-pause" role="tabpanel" aria-labelledby="tabBtnPause" hidden>
-        <div class="pause-grid">
-          <div class="card" id="sectionBreath">
-            <div class="card-head">
-              <h2>Дыхание</h2>
-              <span class="muted tabular" id="breathCycleCount">Циклов: 0</span>
-            </div>
-            <div class="preset-row" id="breathPresets"></div>
-            <div class="breath-stage">
-              <div class="breath-circle" id="breathCircle" aria-hidden="true"></div>
-              <div class="breath-overlay">
-                <div class="breath-phase" id="breathPhaseLabel">Готово</div>
-                <div class="breath-sec tabular" id="breathSecLabel">—</div>
+        <div class="subtab-bar" id="pauseSubTabs" role="tablist" aria-label="Разделы паузы">
+          <button type="button" class="subtab-btn" role="tab" id="subtabCalmBtn" data-pause-sub="calm" aria-selected="true">Успокоиться</button>
+          <button type="button" class="subtab-btn" role="tab" id="subtabCareBtn" data-pause-sub="care" aria-selected="false">Забота и победы</button>
+        </div>
+
+        <div id="pauseSubCalm" class="subtab-panel">
+          <div class="pause-grid">
+            <div class="card" id="sectionBreath">
+              <div class="card-head">
+                <h2>Дыхание</h2>
+                <span class="muted tabular" id="breathCycleCount">Циклов: 0</span>
+              </div>
+              <div class="preset-row" id="breathPresets"></div>
+              <div class="breath-stage">
+                <div class="breath-circle" id="breathCircle" aria-hidden="true"></div>
+                <div class="breath-overlay">
+                  <div class="breath-phase" id="breathPhaseLabel">Готово</div>
+                  <div class="breath-sec tabular" id="breathSecLabel">—</div>
+                </div>
+              </div>
+              <div class="timer-controls">
+                <button type="button" class="btn btn-primary btn-wide" id="btnBreathToggle">Начать</button>
+                <button type="button" class="btn btn-ghost" id="btnBreathReset">Сброс</button>
               </div>
             </div>
-            <div class="timer-controls">
-              <button type="button" class="btn btn-primary btn-wide" id="btnBreathToggle">Начать</button>
-              <button type="button" class="btn btn-ghost" id="btnBreathReset">Сброс</button>
+
+            <div class="card" id="sectionImpulse">
+              <div class="card-head">
+                <h2>Пауза перед импульсом</h2>
+                <span class="muted">Правило 10 минут</span>
+              </div>
+              <p class="muted">Если тянет купить, сорваться на ленту или резко ответить — назовите импульс и дайте ему 10 минут.</p>
+              <div class="field">
+                <label for="impulseNote">У меня сейчас импульс…</label>
+                <input type="text" id="impulseNote" class="input" placeholder="Например: открыть маркетплейс / написать резкий ответ">
+              </div>
+              <div class="impulse-timer-row">
+                <div class="impulse-display tabular" id="impulseDisplay">10:00</div>
+                <button type="button" class="btn btn-primary" id="btnImpulseToggle">Подождать 10 мин</button>
+                <button type="button" class="btn btn-ghost" id="btnImpulseCancel">Сбросить</button>
+              </div>
+              <p class="muted small" id="impulseStatusText">Называние импульса уже создаёт микропаузу между стимулом и реакцией.</p>
             </div>
           </div>
 
-          <div class="card" id="sectionImpulse">
+          <details class="card details-card" id="trudDetails">
+            <summary><strong>Тело: техника ТРУД</strong> <span class="muted small">— быстро сбросить напряжение</span></summary>
+            <div id="sectionTrud" class="details-section-body">
+              <div class="trud-grid" id="trudGrid"></div>
+            </div>
+          </details>
+
+          <details class="card details-card" id="groundingDetails">
+            <summary><strong>Заземление 5–4–3–2–1</strong> <span class="muted small">— вернуться в «сейчас»</span></summary>
+            <div id="sectionGrounding" class="details-section-body">
+              <div class="inline-actions" style="justify-content: flex-end;">
+                <button type="button" class="btn btn-sm btn-ghost" id="btnResetGrounding">Сбросить</button>
+              </div>
+              <div id="groundingList" class="grounding-list"></div>
+            </div>
+          </details>
+
+          <details class="card details-card" id="thoughtsDetails">
+            <summary><strong>Навязчивые мысли и поддержка</strong> <span class="muted small">— ACT, КПТ и самосострадание</span></summary>
+            <div id="sectionThoughts" class="details-section-body">
+              <div class="field">
+                <label for="thoughtInput">Какая мысль сейчас мешает или накрывает?</label>
+                <input type="text" id="thoughtInput" class="input" placeholder="Например: «у меня всё равно не получится»">
+              </div>
+              <div class="inline-actions">
+                <button type="button" class="btn btn-sm btn-primary" id="btnDefuseThought">Разделиться (ACT)</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btnNextCompassion">Фраза поддержки</button>
+              </div>
+              <div class="callout callout-info" id="defusionOutput" hidden></div>
+
+              <div class="compassion-box" id="compassionBox"></div>
+
+              <details class="details-box">
+                <summary>4 вопроса КПТ для проверки мысли</summary>
+                <ul class="clean-list" id="cbtQuestionsList"></ul>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <div id="pauseSubCare" class="subtab-panel" hidden>
+          <div class="card">
             <div class="card-head">
-              <h2>Пауза перед импульсом</h2>
-              <span class="muted">Правило 10 минут</span>
+              <div>
+                <h2>Навык ЗАБОТА</h2>
+                <p class="muted">База, на которой держится внимание. Без штрафов и обнулений.</p>
+              </div>
+              <span class="pill tabular" id="zabotaTodayDate"></span>
             </div>
-            <p class="muted">Если тянет купить, сорваться на ленту или резко ответить — назовите импульс и дайте ему 10 минут.</p>
-            <div class="field">
-              <label for="impulseNote">У меня сейчас импульс…</label>
-              <input type="text" id="impulseNote" class="input" placeholder="Например: открыть маркетплейс / написать резкий ответ">
-            </div>
-            <div class="impulse-timer-row">
-              <div class="impulse-display tabular" id="impulseDisplay">10:00</div>
-              <button type="button" class="btn btn-primary" id="btnImpulseToggle">Подождать 10 мин</button>
-              <button type="button" class="btn btn-ghost" id="btnImpulseCancel">Сбросить</button>
-            </div>
-            <p class="muted small" id="impulseStatusText">Называние импульса уже создаёт микропаузу между стимулом и реакцией.</p>
+            <div class="zabota-grid" id="zabotaGrid"></div>
           </div>
-        </div>
 
-        <div class="card" id="sectionTrud">
-          <div class="card-head">
-            <h2>Техника ТРУД</h2>
-            <span class="muted">Экстренное торможение через тело</span>
-          </div>
-          <div class="trud-grid" id="trudGrid"></div>
-        </div>
-
-        <div class="pause-grid">
-          <div class="card" id="sectionGrounding">
+          <div class="card">
             <div class="card-head">
-              <h2>Заземление 5–4–3–2–1</h2>
-              <button type="button" class="btn btn-sm btn-ghost" id="btnResetGrounding">Сбросить</button>
+              <div>
+                <h2>Копилка доказательств себе</h2>
+                <p class="muted">Маленькие выполненные шаги и обещания, которые укрепляют доверие к себе.</p>
+              </div>
             </div>
-            <div id="groundingList" class="grounding-list"></div>
+            <div class="stats-grid" id="statsGrid"></div>
+            <form id="customWinForm" class="quick-dump-form">
+              <label for="customWinInput" class="sr-only">Добавить маленькую победу</label>
+              <input type="text" id="customWinInput" class="input" placeholder="Записать своё маленькое доказательство (напр. «открыла письмо и не сбежала»)">
+              <button type="submit" class="btn btn-soft">Добавить</button>
+            </form>
+            <div id="winsList" class="wins-list"></div>
           </div>
 
-          <div class="card" id="sectionThoughts">
+          <details class="card details-card">
+            <summary><strong>Шпаргалка: 7 исполнительных функций</strong> (по Р. Баркли)</summary>
+            <div class="ef-grid" id="efGrid"></div>
+          </details>
+
+          <details class="card details-card">
+            <summary><strong>Если не сработало</strong> — 4 ступеньки проверки</summary>
+            <div class="steps-check-grid" id="ifNotWorkedCare"></div>
+          </details>
+
+          <div class="card backup-card">
             <div class="card-head">
-              <h2>Мысли и самосострадание</h2>
+              <div>
+                <h3>Настройки и резервная копия</h3>
+                <p class="muted small">Напоминания внимания, звук, тема и экспорт/импорт данных — в настройках.</p>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm" id="btnOpenSettingsFromCare">Открыть настройки</button>
             </div>
-            <div class="field">
-              <label for="thoughtInput">Какая мысль сейчас мешает или накрывает?</label>
-              <input type="text" id="thoughtInput" class="input" placeholder="Например: «у меня всё равно не получится»">
-            </div>
-            <div class="inline-actions">
-              <button type="button" class="btn btn-sm btn-primary" id="btnDefuseThought">Разделиться (ACT)</button>
-              <button type="button" class="btn btn-sm btn-ghost" id="btnNextCompassion">Фраза поддержки</button>
-            </div>
-            <div class="callout callout-info" id="defusionOutput" hidden></div>
-
-            <div class="compassion-box" id="compassionBox"></div>
-
-            <details class="details-box">
-              <summary>4 вопроса КПТ для проверки мысли</summary>
-              <ul class="clean-list" id="cbtQuestionsList"></ul>
-            </details>
+            <p class="muted small credit-line">
+              Составлено бережно по материалам проекта «Где моё внимание?» (авторы: Женя Янке и Наталия Барская):
+              <em>Гайд по исполнительным функциям при СДВГ</em> и <em>Полный гайд по прокрастинации при СДВГ</em>.
+            </p>
           </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: ZABOTA & WINS -->
-      <section class="tab-panel" id="tab-care" role="tabpanel" aria-labelledby="tabBtnCare" hidden>
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2>Навык ЗАБОТА</h2>
-              <p class="muted">Исполнительные функции держатся на базовых ресурсах тела. Обновляется каждый день без «обнуления» и вины.</p>
-            </div>
-            <span class="pill tabular" id="zabotaTodayDate"></span>
-          </div>
-          <div class="zabota-grid" id="zabotaGrid"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2>Копилка доказательств себе</h2>
-              <p class="muted">Маленькие выполненные шаги и обещания, которые укрепляют доверие к себе.</p>
-            </div>
-          </div>
-          <div class="stats-grid" id="statsGrid"></div>
-          <form id="customWinForm" class="quick-dump-form">
-            <label for="customWinInput" class="sr-only">Добавить маленькую победу</label>
-            <input type="text" id="customWinInput" class="input" placeholder="Записать своё маленькое доказательство (напр. «открыла письмо и не сбежала»)">
-            <button type="submit" class="btn btn-soft">Добавить</button>
-          </form>
-          <div id="winsList" class="wins-list"></div>
-        </div>
-
-        <details class="card details-card">
-          <summary><strong>Шпаргалка: 7 исполнительных функций</strong> (по Р. Баркли)</summary>
-          <div class="ef-grid" id="efGrid"></div>
-        </details>
-
-        <details class="card details-card">
-          <summary><strong>Если не сработало</strong> — 4 ступеньки проверки</summary>
-          <div class="steps-check-grid" id="ifNotWorkedCare"></div>
-        </details>
-
-        <div class="card backup-card">
-          <div>
-            <h3>Данные и резервная копия</h3>
-            <p class="muted small">Всё хранится только на вашем компьютере. Вы можете сохранить копию в JSON или восстановить её.</p>
-          </div>
-          <div class="inline-actions">
-            <button type="button" class="btn btn-soft" id="btnExportData">Экспорт JSON</button>
-            <button type="button" class="btn btn-ghost" id="btnImportData">Импорт JSON</button>
-            <input type="file" id="importFileInput" accept=".json,application/json" hidden>
-          </div>
-          <p class="muted small credit-line">
-            Составлено бережно по материалам проекта «Где моё внимание?» (авторы: Женя Янке и Наталия Барская):
-            <em>Гайд по исполнительным функциям при СДВГ</em> и <em>Полный гайд по прокрастинации при СДВГ</em>.
-          </p>
         </div>
       </section>
     </main>
   </div>
+
+  <!-- SETTINGS DIALOG -->
+  <dialog id="settingsDialog" class="modal-dialog" aria-labelledby="settingsDialogTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsDialogTitle">Настройки</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="settingsDialog" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-item-text">
+            <strong>Напоминания «Где внимание?»</strong>
+            <span class="muted small">Мягкий чек-ин без критики через выбранный интервал.</span>
+          </div>
+          <div class="attention-group">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnAttentionToggle" aria-pressed="false" title="Мягкие напоминания «Где моё внимание?»">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
+                <circle cx="12" cy="12" r="2.6"></circle>
+              </svg>
+              <span id="attentionBtnLabel">Выкл</span>
+            </button>
+            <select id="attentionIntervalSelect" class="interval-select" aria-label="Интервал чек-ина внимания">
+              <option value="15">15 мин</option>
+              <option value="25" selected>25 мин</option>
+              <option value="45">45 мин</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-text">
+            <strong>Звук и оформление</strong>
+            <span class="muted small">Мягкий сигнал таймера и светлая/тёмная тема.</span>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnSoundToggle" aria-pressed="true" title="Звук таймера">
+              <svg id="iconSoundOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
+                <path d="M15.5 8.5a5 5 0 010 7"></path>
+                <path d="M18.5 5.5a9 9 0 010 13"></path>
+              </svg>
+              <svg id="iconSoundOff" hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
+                <path d="M22 9l-6 6M16 9l6 6"></path>
+              </svg>
+              <span>Звук таймера</span>
+            </button>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="btnThemeToggle" title="Переключить тему">
+              <svg id="iconMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path>
+              </svg>
+              <svg id="iconSun" hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+              </svg>
+              <span id="themeBtnLabel">Тёмная тема</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-text">
+            <strong>Синхронизация ПК ↔ Телефон</strong>
+            <span class="muted small">Подключение приватного репозитория GitHub и QR-код.</span>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="btnOpenSyncFromSettings">Открыть синхронизацию</button>
+        </div>
+
+        <div class="settings-item">
+          <div class="settings-item-text">
+            <strong>Резервная копия</strong>
+            <span class="muted small">Данные хранятся локально в браузере (и в вашем приватном репозитории, если включена синхронизация).</span>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-soft btn-sm" id="btnExportData">Экспорт JSON</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnImportData">Импорт JSON</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- STOP DIALOG -->
   <dialog id="stopDialog" class="modal-dialog" aria-labelledby="stopDialogTitle">
