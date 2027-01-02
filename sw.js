@@ -1,4 +1,4 @@
-const CACHE_NAME = "opora-adhd-v1";
+const CACHE_NAME = "opora-adhd-v2";
 const SHELL_ASSETS = [
   "./",
   "index.html",
